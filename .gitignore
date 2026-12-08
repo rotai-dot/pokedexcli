@@ -1,0 +1,6 @@
+# Compiled executable
+/pokedexcli
+/pokedexcli.exe
+
+# Local environment variables
+.env
