@@ -14,9 +14,9 @@ type cliCommand struct {
 }
 
 type config struct {
-	commands map[string]cliCommand
+	commands             map[string]cliCommand
 	previousLocationsURL *string
-	nextLocationsURL *string
+	nextLocationsURL     *string
 }
 
 func cleanInput(text string) []string {

@@ -20,19 +20,23 @@ func main() {
 			callback:    commandHelp,
 		},
 		"map": {
-			name: "map",
+			name:        "map",
 			description: "Show next locations",
-			callback: commandMap,
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Show previous locations",
+			callback:    commandMapBack,
 		},
 	}
-	
+
 	nextLocations := pokeapi.InitialLocationsURL(locationsPerPage)
 	cfg := config{
-		commands: supportedCommands,
+		commands:             supportedCommands,
 		previousLocationsURL: nil,
-		nextLocationsURL: &nextLocations,
-
+		nextLocationsURL:     &nextLocations,
 	}
 	startRepl(&cfg)
-	
+
 }
