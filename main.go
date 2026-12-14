@@ -1,6 +1,10 @@
 package main
 
-import ()
+import (
+	"github.com/rotai-dot/pokedexcli/internal/pokeapi"
+)
+
+const locationsPerPage int = 20
 
 func main() {
 
@@ -15,9 +19,20 @@ func main() {
 			description: "Displays a help message",
 			callback:    commandHelp,
 		},
+		"map": {
+			name: "map",
+			description: "Show next locations",
+			callback: commandMap,
+		},
 	}
+	
+	nextLocations := pokeapi.InitialLocationsURL(locationsPerPage)
 	cfg := config{
 		commands: supportedCommands,
+		previousLocationsURL: nil,
+		nextLocationsURL: &nextLocations,
+
 	}
 	startRepl(&cfg)
+	
 }
