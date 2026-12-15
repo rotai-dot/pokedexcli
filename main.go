@@ -29,6 +29,11 @@ func main() {
 			description: "Show previous locations",
 			callback:    commandMapBack,
 		},
+		"explore": {
+			name:        "explore",
+			description: "Show available Pokemon in an area. Name of area need to be provided",
+			callback:    commandExplore,
+		},
 	}
 
 	nextLocations := pokeapi.InitialLocationsURL(locationsPerPage)

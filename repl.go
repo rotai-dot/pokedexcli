@@ -10,7 +10,7 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, ...string) error
 }
 
 type config struct {
@@ -40,11 +40,15 @@ func startRepl(cfg *config) {
 		if len(cleanedText) == 0 {
 			continue
 		}
-		if userInput, ok := cfg.commands[cleanedText[0]]; ok {
-			err := userInput.callback(cfg)
+		command := cleanedText[0]
+		args := cleanedText[1:]
+		if userInput, ok := cfg.commands[command]; ok {
+
+			err := userInput.callback(cfg, args...)
 			if err != nil {
 				fmt.Println(err)
 			}
+
 		} else {
 			fmt.Println("Unknown command")
 		}
