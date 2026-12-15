@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"github.com/rotai-dot/pokedexcli/internal/pokeapi"
 	"os"
 	"strings"
 )
@@ -17,6 +18,7 @@ type config struct {
 	commands             map[string]cliCommand
 	previousLocationsURL *string
 	nextLocationsURL     *string
+	capturedPokemon      map[string]pokeapi.PokemonDetails
 }
 
 func cleanInput(text string) []string {
